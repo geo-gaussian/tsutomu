@@ -33,6 +33,7 @@ format and title grammar.
 ```sh
 bun run lint
 bun run test
+bun run test:coverage
 ```
 
 GitHub Actions runs these checks on pushes to `main` and version tags, and on

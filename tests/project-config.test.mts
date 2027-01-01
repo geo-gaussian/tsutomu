@@ -1,6 +1,8 @@
 import { test } from 'bun:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -75,6 +77,24 @@ test('requires a real ticket key when requested', () => {
 	assert.throws(() => requireTicketKey(placeholder), /still CHANGE-ME/);
 	const real = validateProjectConfig({ 'schema-version': 1, 'ticket-key': 'ABC', 'process-profile': 'seed' });
 	assert.equal(requireTicketKey(real), 'ABC');
+});
+
+test('rejects missing and malformed project configuration files', async () => {
+	const tempDir = await mkdtemp(path.join(os.tmpdir(), 'project-config-'));
+	try {
+		const missing = path.join(tempDir, 'missing.yaml');
+		assert.throws(() => loadProjectConfig(missing), /Project configuration file not found/);
+
+		const invalidYaml = path.join(tempDir, 'invalid.yaml');
+		await writeFile(invalidYaml, 'schema-version: [unclosed\n');
+		assert.throws(() => loadProjectConfig(invalidYaml), /Invalid project configuration YAML/);
+
+		const mappingInvalid = path.join(tempDir, 'mapping.yaml');
+		await writeFile(mappingInvalid, '- item\n');
+		assert.throws(() => loadProjectConfig(mappingInvalid), /expected a mapping/);
+	} finally {
+		await rm(tempDir, { recursive: true, force: true });
+	}
 });
 
 test('validates through the CLI and accepts the real ticket key', () => {
