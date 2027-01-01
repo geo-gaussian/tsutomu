@@ -1,6 +1,7 @@
 {
-	"name": "sdd-template",
+	"name": "tsutomu",
 	"version": "0.1.0",
+	"description": "Sensitive-information and security audit module for geo-gaussian repositories, named after Tsutomu Shimomura.",
 	"private": true,
 	"packageManager": "bun@1.5.0",
 	"engines": {

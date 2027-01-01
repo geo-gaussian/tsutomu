@@ -22,11 +22,11 @@ function runCli(args: string[] = []) {
 	});
 }
 
-test('loads the template project configuration with the placeholder key', () => {
+test('loads the repository project configuration', () => {
 	const config = loadProjectConfig(projectPath);
 	assert.deepEqual(config, {
 		schemaVersion: 1,
-		ticketKey: PLACEHOLDER_TICKET_KEY,
+		ticketKey: 'TSU',
 		processProfile: 'seed',
 	});
 });
@@ -69,7 +69,7 @@ test('rejects invalid structure, keys and values', () => {
 test('requires a real ticket key when requested', () => {
 	const placeholder = validateProjectConfig({
 		'schema-version': 1,
-		'ticket-key': 'CHANGE-ME',
+		'ticket-key': PLACEHOLDER_TICKET_KEY,
 		'process-profile': 'seed',
 	});
 	assert.throws(() => requireTicketKey(placeholder), /still CHANGE-ME/);
@@ -77,12 +77,12 @@ test('requires a real ticket key when requested', () => {
 	assert.equal(requireTicketKey(real), 'ABC');
 });
 
-test('validates through the CLI and rejects the placeholder when requested', () => {
+test('validates through the CLI and accepts the real ticket key', () => {
 	const valid = runCli();
 	assert.equal(valid.status, 0, valid.stderr);
 	assert.match(valid.stdout, /Valid project configuration: project\.yaml/);
 
 	const required = runCli(['--require-ticket-key']);
-	assert.equal(required.status, 1);
-	assert.match(required.stderr, /still CHANGE-ME/);
+	assert.equal(required.status, 0, required.stderr);
+	assert.match(required.stdout, /Valid project configuration: project\.yaml/);
 });
