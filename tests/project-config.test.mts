@@ -1,0 +1,88 @@
+import { test } from 'bun:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+	loadProjectConfig,
+	PLACEHOLDER_TICKET_KEY,
+	PROCESS_PROFILES,
+	requireTicketKey,
+	validateProjectConfig,
+} from '../scripts/project-config.mjs';
+
+const moduleRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const projectPath = path.join(moduleRoot, 'project.yaml');
+const scriptPath = path.join(moduleRoot, 'scripts/validate-project.mts');
+
+function runCli(args: string[] = []) {
+	return spawnSync(process.execPath, [scriptPath, ...args], {
+		cwd: moduleRoot,
+		encoding: 'utf8',
+	});
+}
+
+test('loads the template project configuration with the placeholder key', () => {
+	const config = loadProjectConfig(projectPath);
+	assert.deepEqual(config, {
+		schemaVersion: 1,
+		ticketKey: PLACEHOLDER_TICKET_KEY,
+		processProfile: 'seed',
+	});
+});
+
+test('accepts valid process profiles and ticket keys', () => {
+	for (const processProfile of PROCESS_PROFILES) {
+		assert.deepEqual(
+			validateProjectConfig({ 'schema-version': 1, 'ticket-key': 'ABC12', 'process-profile': processProfile }),
+			{ schemaVersion: 1, ticketKey: 'ABC12', processProfile },
+		);
+	}
+});
+
+test('rejects invalid structure, keys and values', () => {
+	assert.throws(() => validateProjectConfig([]), /expected a mapping/);
+	assert.throws(
+		() => validateProjectConfig({ 'schema-version': 1, 'ticket-key': 'ABC', 'process-profile': 'seed', extra: true }),
+		/unknown key\(s\): extra/,
+	);
+	assert.throws(
+		() => validateProjectConfig({ 'schema-version': 1, 'ticket-key': 'ABC' }),
+		/missing key\(s\): process-profile/,
+	);
+	assert.throws(
+		() => validateProjectConfig({ 'schema-version': 2, 'ticket-key': 'ABC', 'process-profile': 'seed' }),
+		/"schema-version" must be 1/,
+	);
+	for (const invalidKey of ['A', 'abc', '1ABC', 'ABC-DEF', 'ABCDEFG']) {
+		assert.throws(
+			() => validateProjectConfig({ 'schema-version': 1, 'ticket-key': invalidKey, 'process-profile': 'seed' }),
+			/"ticket-key"/,
+		);
+	}
+	assert.throws(
+		() => validateProjectConfig({ 'schema-version': 1, 'ticket-key': 'ABC', 'process-profile': 'unknown' }),
+		/"process-profile"/,
+	);
+});
+
+test('requires a real ticket key when requested', () => {
+	const placeholder = validateProjectConfig({
+		'schema-version': 1,
+		'ticket-key': 'CHANGE-ME',
+		'process-profile': 'seed',
+	});
+	assert.throws(() => requireTicketKey(placeholder), /still CHANGE-ME/);
+	const real = validateProjectConfig({ 'schema-version': 1, 'ticket-key': 'ABC', 'process-profile': 'seed' });
+	assert.equal(requireTicketKey(real), 'ABC');
+});
+
+test('validates through the CLI and rejects the placeholder when requested', () => {
+	const valid = runCli();
+	assert.equal(valid.status, 0, valid.stderr);
+	assert.match(valid.stdout, /Valid project configuration: project\.yaml/);
+
+	const required = runCli(['--require-ticket-key']);
+	assert.equal(required.status, 1);
+	assert.match(required.stderr, /still CHANGE-ME/);
+});

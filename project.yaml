@@ -1,0 +1,5 @@
+# Repository metadata for geo-gaussian SDD tooling and derived repositories.
+# Replace CHANGE-ME with the repository ticket key before creating the first ticket.
+schema-version: 1
+ticket-key: CHANGE-ME
+process-profile: seed

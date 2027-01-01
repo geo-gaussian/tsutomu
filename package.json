@@ -1,0 +1,26 @@
+{
+	"name": "sdd-template",
+	"version": "0.1.0",
+	"private": true,
+	"packageManager": "bun@1.5.0",
+	"engines": {
+		"bun": ">=1.5.0"
+	},
+	"trustedDependencies": [],
+	"scripts": {
+		"setup-hooks": "bun scripts/install-hooks.mts",
+		"lint": "bun run lint:format && bun run lint:code && bun run validate:project && bun run lint:types",
+		"lint:format": "bun fmt --check \"**/*.{cjs,json,md,mjs,mts,ts,yaml,yml}\"",
+		"lint:code": "bun lint --no-script --max-warnings=0",
+		"validate:project": "bun scripts/validate-project.mts",
+		"lint:types": "bun check --no-script",
+		"test": "bun test --timeout=120000",
+		"test:coverage": "bun test --timeout=120000 --coverage",
+		"format": "bun fmt \"**/*.{cjs,json,md,mjs,mts,ts,yaml,yml}\""
+	},
+	"devDependencies": {
+		"@types/bun": "^1.5.0",
+		"@types/node": "^26.6.11",
+		"yaml": "2.9.1"
+	}
+}

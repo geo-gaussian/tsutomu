@@ -1,0 +1,6 @@
+#!/bin/sh
+
+set -eu
+
+echo "Running spelling, formatting, code, and type checks..."
+bun run lint
