@@ -5,8 +5,9 @@ repositories. It is named after Tsutomu Shimomura, a computer security expert.
 
 ## 🚧 Status
 
-This repository is in the `seed` profile. The module scope, threat model,
-configuration model and local CLI contract are being defined in
+This repository is in the `seed` profile. The initial module scope, threat
+model, secret-safe reporting rules, configuration model, CLI/action contract
+and pilot plan are recorded in [`docs/scope.md`](./docs/scope.md) from
 [SDD-034](https://github.com/geo-gaussian/sdd-template/issues/34).
 
 ## 🚀 Getting Started

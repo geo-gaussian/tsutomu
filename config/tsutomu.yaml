@@ -1,0 +1,24 @@
+version: 1
+
+rules:
+  secrets:
+    private-key:
+      severity: error
+    api-token:
+      severity: error
+    credential-url:
+      severity: error
+    assignment:
+      severity: warn
+  sensitive:
+    private-hostname:
+      severity: off
+    personal-data:
+      severity: off
+  dependencies:
+    audit:
+      severity: off
+
+allowlists:
+  paths: []
+  rules: []
