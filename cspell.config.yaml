@@ -1,6 +1,10 @@
 version: '0.2'
 
 words:
+  - sarif
+  - bjarne
+  - SARIF
+  - Bjarne
   - TSU
   - Tsutomu
   - Shimomura
