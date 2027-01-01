@@ -67,7 +67,7 @@ Initial rules are deterministic and conservative. High-confidence checks are ena
   - `secrets/private-key` (error): private key blocks and known private-key formats.
   - `secrets/api-token` (error): known token and key formats with strong contextual validation.
   - `secrets/credential-url` (error): URLs containing embedded credentials, reported without the credential.
-  - `secrets/secret-assignment` (warn): secret-like keys assigned concrete values, with placeholder, environment-reference and example-value exclusions.
+  - `secrets/assignment` (warn): secret-like keys assigned concrete values, with placeholder, environment-reference and example-value exclusions.
 - **Sensitive identifiers (`sensitive`):**
   - `sensitive/private-hostname` (off initially): private hostnames, internal addresses or identifiers from configured patterns.
   - `sensitive/personal-data` (off initially): configurable personal-data patterns, enabled only with explicit repository policy.
@@ -91,7 +91,7 @@ rules:
       severity: error
     credential-url:
       severity: error
-    secret-assignment:
+    assignment:
       severity: warn
   sensitive:
     private-hostname:
