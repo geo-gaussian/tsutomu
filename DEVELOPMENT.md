@@ -31,9 +31,11 @@ and commit the updated `bun.lock`.
 | `bun run format`           | Apply the Bun formatter to supported files.                         |
 | `bun run setup-hooks`      | Install the local pre-commit hook configuration.                    |
 | `bun run test`             | Run focused tests with Bun's test runner.                           |
-| `bun run test:coverage`    | Run focused tests with coverage.                                    |
+| `bun run test:coverage`    | Run focused tests with the 100% coverage gate.                      |
 
-Run `bun run lint` and `bun run test` before submitting changes. The hook runs
+Run `bun run lint` and `bun run test:coverage` before submitting changes; CI
+enforces 100% line and function coverage for owned behavioural code. `bun run
+test` runs the same suite without the coverage gate. The hook runs
 `bun run lint`. CI runs both on pushes to `main` and version tags, pull
 requests targeting `main`, manual dispatches and reusable workflow calls. CI
 also runs the shared Panini spelling workflow at a pinned release tag. A branch
