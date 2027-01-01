@@ -22,4 +22,4 @@ jobs:
       - run: bun run lint
       - run: bun run test
   spelling:
-    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.2.0
+    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.4.0

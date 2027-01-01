@@ -111,7 +111,7 @@ tag:
 ```yaml
 jobs:
   spelling:
-    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.2.0
+    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.4.0
 ```
 
 Panini supplies the British English baseline, shared vocabulary, common
@@ -135,7 +135,7 @@ with Gutenberg pinned to a release tag:
 ```yaml
 jobs:
   documents:
-    uses: geo-gaussian/gutenberg/.github/workflows/print.yaml@v0.1.0
+    uses: geo-gaussian/gutenberg/.github/workflows/print.yaml@v0.2.0
     with:
       source: docs
       output: bin/docs
