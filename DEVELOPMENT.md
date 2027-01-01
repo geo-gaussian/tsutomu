@@ -38,7 +38,7 @@ enforces 100% line and function coverage for owned behavioural code. `bun run
 test` runs the same suite without the coverage gate. The hook runs
 `bun run lint`. CI runs both on pushes to `main` and version tags, pull
 requests targeting `main`, manual dispatches and reusable workflow calls. CI
-also runs the shared Panini spelling workflow at a pinned release tag. A branch
+also runs the shared Panini spelling action at a pinned release tag. A branch
 protection rule or ruleset must separately require the `lint` check to block
 merges.
 
@@ -107,40 +107,50 @@ updating Spec Kit assets.
 
 ### 🔤 Panini spelling by default
 
-The template CI workflow calls the shared Panini spelling workflow at a pinned
+The template CI workflow calls the shared Panini spelling action at a pinned
 tag:
 
 ```yaml
 jobs:
   spelling:
-    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.4.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: geo-gaussian/panini/actions/spell-check@v0.5.0
 ```
 
 Panini supplies the British English baseline, shared vocabulary, common
 exclusions and project-configuration merging. A derived repository needs no
-cSpell configuration for normal use. Add a minimal `cspell.config.yaml` only
-for project-specific terms, ignore paths or scoped overrides, for example:
+Panini configuration for normal use. Add a minimal `panini.yaml` only for
+project-specific terms, ignore paths or dictionaries, for example:
 
 ```yaml
-version: '0.2'
-words:
-  - projectterm
-ignorePaths:
-  - testdata/**
+spell-overrides:
+  words:
+    - projectterm
+  ignore-paths:
+    - testdata/**
 ```
+
+Panini's reusable workflow remains available as a compatibility entry point for
+existing consumers and job-level cases that need one; new configurations should
+use the composite action.
 
 ### 🖨️ Optional Gutenberg rendering
 
-Repositories that generate printable documents can add a separate caller job
-with Gutenberg pinned to a release tag:
+Repositories that generate printable documents can add a job that invokes the
+Gutenberg action pinned to a release tag:
 
 ```yaml
 jobs:
   documents:
-    uses: geo-gaussian/gutenberg/.github/workflows/print.yaml@v0.2.0
-    with:
-      source: docs
-      output: bin/docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: geo-gaussian/gutenberg/actions/print@v0.2.0
+        with:
+          source: docs
+          output: bin/docs
 ```
 
 Gutenberg is not enabled in the default template workflow because not every

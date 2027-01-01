@@ -13,7 +13,7 @@ replace this description with their own components and design decisions.
 - `.specify/` holds the Spec Kit configuration, templates, scripts and
   workflow. Its constitution currently contains example placeholders.
 - `.github/skills/` provides Spec Kit skills; `.github/workflows/` contains the
-  Bun-native lint and test workflow plus the pinned Panini spelling job.
+  Bun-native lint and test workflow plus the pinned Panini spelling action step.
 - `.githooks/` and `scripts/install-hooks.mts` provide an opt-in local
   pre-commit check.
 - `scripts/project-config.mts` validates `project.yaml`; `scripts/validate-project.mts`

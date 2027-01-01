@@ -37,9 +37,9 @@ bun run test:coverage
 ```
 
 GitHub Actions runs these checks on pushes to `main` and version tags, and on
-pull requests targeting `main`. CI also runs the shared Panini spelling
-workflow at a pinned release tag. To require checks before merging, configure
-branch protection or a ruleset to require the `lint` status check.
+pull requests targeting `main`. CI also runs the shared Panini spelling action
+at a pinned release tag. To require checks before merging, configure branch
+protection or a ruleset to require the `lint` status check.
 
 ## 🪜 Process Profiles
 
